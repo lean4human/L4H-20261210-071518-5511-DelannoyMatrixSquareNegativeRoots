@@ -28,7 +28,7 @@ Location: Section 4, Conjecture 4.1, p. 11, D² clause.
 
 The fixed TrureTuring declarations source_correspondence and upper_circle_roots establish prerequisites and a partial root count only. No complete formal proof or disproof of this target is registered.
 
-Previous manuscript commit: `c247ee2cd4b2069f47b0d9917ac15cfaacfc540b`
+Previous manuscript commit: `5e13f09abe56511cd0af207d1dafe638182a98f2`
 
 ## 中文题面
 

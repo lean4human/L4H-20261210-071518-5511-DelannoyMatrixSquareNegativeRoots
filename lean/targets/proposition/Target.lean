@@ -1,17 +1,17 @@
 import Mathlib
 
 def delannoyPathCount (a b : ℕ) : ℕ :=
-  ∑ d in Finset.range (Nat.min a b + 1),
+  Finset.sum (Finset.range (Nat.min a b + 1)) fun d =>
     Nat.choose (a + b - d) d * Nat.choose (a + b - 2 * d) (a - d)
 
 def delannoyEntry (n k : ℕ) : ℕ :=
   if k ≤ n then delannoyPathCount (n - k) k else 0
 
 def squaredEntry (n k : ℕ) : ℕ :=
-  ∑ j in Finset.Icc k n, delannoyEntry n j * delannoyEntry j k
+  Finset.sum (Finset.Icc k n) fun j => delannoyEntry n j * delannoyEntry j k
 
 def squaredRow (n : ℕ) (z : ℂ) : ℂ :=
-  ∑ k in Finset.range (n + 1), (squaredEntry n k : ℂ) * z ^ k
+  Finset.sum (Finset.range (n + 1)) fun k => (squaredEntry n k : ℂ) * z ^ k
 
 def wishpool_target_prop : Prop :=
   ∀ n : ℕ, ∀ z : ℂ,
