@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $D(n,k)$ be the number of lattice paths from $(0,0)$ to $(n-k,k)$ using steps $(1,0)$, $(0,1)$, and $(1,1)$",
+      "id": "path-count",
+      "lean_fragment": "∑ d in Finset.range (Nat.min a b + 1),\n    Nat.choose (a + b - d) d * Nat.choose (a + b - 2 * d) (a - d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "to $(n-k,k)$ using steps $(1,0)$, $(0,1)$, and $(1,1)$, with $D(n,k)=0$ for $k>n$",
+      "id": "delannoy-entry",
+      "lean_fragment": "def delannoyEntry (n k : ℕ) : ℕ :=\n  if k ≤ n then delannoyPathCount (n - k) k else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $G(n,k)=\\sum_{j=k}^n D(n,j)D(j,k)$",
+      "id": "matrix-square",
+      "lean_fragment": "def squaredEntry (n k : ℕ) : ℕ :=\n  ∑ j in Finset.Icc k n, delannoyEntry n j * delannoyEntry j k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $G_n(z)=\\sum_{k=0}^n G(n,k)z^k$",
+      "id": "row-polynomial",
+      "lean_fragment": "def squaredRow (n : ℕ) (z : ℂ) : ℂ :=\n  ∑ k in Finset.range (n + 1), (squaredEntry n k : ℂ) * z ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every $n\\in\\mathbb{N}$ and $z\\in\\mathbb{C}$, $G_n(z)=0$ implies $\\operatorname{Im}z=0$ and $\\operatorname{Re}z<0$.",
+      "id": "root-implication",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∀ z : ℂ,\n    squaredRow n z = 0 →\n      Complex.im z = 0 ∧ Complex.re z < 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5e13f09abe56511cd0af207d1dafe638182a98f2",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes the path counts, ordinary matrix square, and complex root condition for every row. The positive constant term of each row explains the strict sign.",
+      "credit": "Jianxi Mao and Lijie Wang proposed the Delannoy-square clause in The Narayana transformation, arXiv:2607.01572v1 (2026), Section 4, Conjecture 4.1, p. 11. The fixed TrureTuring archive credits formal prerequisites and the central-interval root count separately.",
+      "motivation": "Mao and Wang ask whether the ordinary square of the Delannoy triangle has only nonpositive real zeros in every row generating polynomial.",
+      "statement": "Let $D(n,k)$ be the number of lattice paths from $(0,0)$ to $(n-k,k)$ using steps $(1,0)$, $(0,1)$, and $(1,1)$, with $D(n,k)=0$ for $k>n$. Define $G(n,k)=\\sum_{j=k}^n D(n,j)D(j,k)$ and $G_n(z)=\\sum_{k=0}^n G(n,k)z^k$. Prove that for every $n\\in\\mathbb{N}$ and $z\\in\\mathbb{C}$, $G_n(z)=0$ implies $\\operatorname{Im}z=0$ and $\\operatorname{Re}z<0$.",
+      "title": "Negative roots of the original Delannoy matrix square"
+    },
+    "zh": {
+      "contribution": "冻结目标以实际格路数构造 Delannoy 矩阵及其普通平方，结论覆盖所有行和所有复根。每行常数项为正，因此非正实根条件与严格负实根条件等价。",
+      "credit": "Jianxi Mao 和 Lijie Wang 在《The Narayana transformation》arXiv:2607.01572v1（2026 年）第 4 节第 11 页的猜想 4.1 提出 Delannoy 平方子句。固定 TrureTuring 档案另记形式化前置结果及中心区间根计数。",
+      "motivation": "Mao 和 Wang 在研究下三角阵的普通矩阵乘法时，提出 Delannoy 三角阵平方的每个行生成多项式是否只有非正实根。",
+      "statement": "设 $D(n,k)$ 表示使用步长 $(1,0)$、$(0,1)$ 和 $(1,1)$ 从 $(0,0)$ 到 $(n-k,k)$ 的格路数，并约定 $k>n$ 时 $D(n,k)=0$。定义 $G(n,k)=\\sum_{j=k}^n D(n,j)D(j,k)$ 以及 $G_n(z)=\\sum_{k=0}^n G(n,k)z^k$。证明对每个 $n\\in\\mathbb{N}$ 和 $z\\in\\mathbb{C}$，若 $G_n(z)=0$，则 $\\operatorname{Im}z=0$ 且 $\\operatorname{Re}z<0$。",
+      "title": "原始 Delannoy 矩阵平方的负根猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071518-5511-DelannoyMatrixSquareNegativeRoots",
+  "review_scope": {
+    "boundary_cases": "Above-diagonal entries vanish. Row zero is constant one, each leading coefficient is one, and each constant coefficient is at least one.",
+    "correspondence": {
+      "conclusion": "A zero imaginary part and a strictly negative real part characterize the asserted roots. The positive constant term makes this equivalent to the source’s nonpositive real-root condition.",
+      "correspondence": "The five clauses cover the path count, matrix entry, ordinary square, row evaluation, and universal root implication. Each has exact README and Lean excerpts.",
+      "definitions": "The lattice paths give the two-binomial sum grouped by diagonal steps. Triangular matrix multiplication gives the closed interval sum, and row evaluation sums coefficient times z to the column index.",
+      "hypotheses": "The row index is any natural number, and evaluation at the arbitrary complex argument must equal zero.",
+      "reviewer": "site-review-m4HG-gF2Wi_1XtiUrKMV79Ohzdt0__xXFVxqIPcFo3U",
+      "scope": "The target is the original Delannoy matrix-square clause in all natural rows. The article separately asks about the Eulerian square and preservation by the Delannoy basis transformation.",
+      "source_statement": "The fixed preprint defines the Delannoy triangle in Section 4 on p. 10 and states the matrix-square conjecture on p. 11. This target covers its D-square clause."
+    },
+    "dependencies": "The target uses Mathlib finite sums, natural binomial coefficients, and complex arithmetic. The source recurrence and the archived partial results give context for the conjecture.",
+    "domains": "Indices, path counts, and matrix coefficients use natural numbers. Evaluation and root quantification use complex numbers, whose components are real.",
+    "nonvacuity": "The first nonconstant row is z+2 and vanishes at −2. Every higher row still has its positive leading coefficient and is included in the target.",
+    "preparer": "site-publication-5e13f09abe56511cd0af207d1dafe638182a98f2",
+    "reviewer": "site-review-m4HG-gF2Wi_1XtiUrKMV79Ohzdt0__xXFVxqIPcFo3U",
+    "source_sha256": "d49ee4586c33c2d326a54ec7fbb4a187af5688edfa16e4f6c05111fed0bbfdce",
+    "target_digest": "e3eb06398f1bad57d2dc12d9cee9d7c1331c2958b33337a83e51bd93da094cc5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jianxi Mao",
+      "Lijie Wang"
+    ],
+    "locator": "Section 4, Conjecture 4.1, p. 11, D² clause.",
+    "path": "README.md",
+    "prior_credit": "The fixed TrureTuring declarations source_correspondence and upper_circle_roots establish prerequisites and a partial root count only. No complete formal proof or disproof of this target is registered.",
+    "revision": "5e13f09abe56511cd0af207d1dafe638182a98f2",
+    "sha256": "d49ee4586c33c2d326a54ec7fbb4a187af5688edfa16e4f6c05111fed0bbfdce"
+  },
+  "source_digest": "d49ee4586c33c2d326a54ec7fbb4a187af5688edfa16e4f6c05111fed0bbfdce",
+  "sources": {
+    "README.md": {
+      "sha256": "d49ee4586c33c2d326a54ec7fbb4a187af5688edfa16e4f6c05111fed0bbfdce"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef delannoyPathCount (a b : ℕ) : ℕ :=\n  ∑ d in Finset.range (Nat.min a b + 1),\n    Nat.choose (a + b - d) d * Nat.choose (a + b - 2 * d) (a - d)\n\ndef delannoyEntry (n k : ℕ) : ℕ :=\n  if k ≤ n then delannoyPathCount (n - k) k else 0\n\ndef squaredEntry (n k : ℕ) : ℕ :=\n  ∑ j in Finset.Icc k n, delannoyEntry n j * delannoyEntry j k\n\ndef squaredRow (n : ℕ) (z : ℂ) : ℂ :=\n  ∑ k in Finset.range (n + 1), (squaredEntry n k : ℂ) * z ^ k\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∀ z : ℂ,\n    squaredRow n z = 0 →\n      Complex.im z = 0 ∧ Complex.re z < 0\n",
+    "state": "preparing",
+    "target_digest": "e3eb06398f1bad57d2dc12d9cee9d7c1331c2958b33337a83e51bd93da094cc5"
+  },
+  "target_id": "proposition"
+}

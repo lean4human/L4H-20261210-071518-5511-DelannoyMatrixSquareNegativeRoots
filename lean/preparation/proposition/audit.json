@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "If an endpoint coordinate is zero then only d=0 contributes. For a=b=0 the sole path is the empty step word.",
+      "clause": "path-count",
+      "conclusion": "Every path determines a unique step word, and every word with these multiplicities gives a path to the specified endpoint.",
+      "definitions": "Fixing d leaves a−d east steps and b−d north steps. Choose d diagonal positions among a+b−d slots, then a−d east positions among the remaining a+b−2d.",
+      "dependencies": "Mathlib supplies natural binomial coefficients and finite sums. The combinatorial count comes from choosing positions in the step word.",
+      "hypotheses": "The finite range implies d≤a and d≤b, so each subtraction in the binomial count has its ordinary nonnegative value.",
+      "nonvacuity": "For any natural endpoint, d=0 includes at least one path consisting of only east and north steps.",
+      "quantifiers": "For every pair of natural endpoint coordinates a and b, the diagonal-step count d ranges from zero through min(a,b).",
+      "scope_and_credit": "Mao and Wang define the three-step paths in Section 4 on p. 10. The binomial sum implements their path count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Axis paths give D(n,0)=D(n,n)=1 for each n, including the sole entry D(0,0)=1 in row zero.",
+      "clause": "delannoy-entry",
+      "conclusion": "The resulting entry counts the source paths inside the triangle and extends the displayed lower triangular matrix with zeros.",
+      "definitions": "The in-triangle endpoint coordinates are n−k and k. The second branch supplies the entries above the diagonal.",
+      "dependencies": "This definition uses the previously defined path count and the order and subtraction operations on natural numbers.",
+      "hypotheses": "The comparison k≤n guards subtraction in the endpoint coordinate. For k>n the evaluation takes the zero branch.",
+      "nonvacuity": "The two axis entries equal one, giving a nonzero matrix row for every natural n.",
+      "quantifiers": "The entry is defined for all natural row and column indices. The branch tests whether the column k belongs to row n.",
+      "scope_and_credit": "Page 10 of Mao and Wang gives D(n,k) and displays the Delannoy triangle. The frozen manuscript makes its zero extension explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k>n the interval is empty. For k=n only the diagonal product contributes and is one, including G(0,0)=1.",
+      "clause": "matrix-square",
+      "conclusion": "The finite sum gives precisely the coefficient G(n,k) in the ordinary square of the original Delannoy matrix.",
+      "definitions": "Ordinary matrix multiplication pairs the row-n column-j entry with the row-j column-k entry and sums the products.",
+      "dependencies": "The definition uses the original entries, the closed interval on natural numbers, and ordinary multiplication and addition.",
+      "hypotheses": "Lower triangular support restricts potentially nonzero terms to j≤n and k≤j. The sum has natural coefficients.",
+      "nonvacuity": "In the constant coefficient the j=0 term is D(n,0)D(0,0)=1. All other terms are nonnegative.",
+      "quantifiers": "For arbitrary natural n and k, the index j traverses every natural from k through n in the closed interval.",
+      "scope_and_credit": "Mao and Wang identify G with D squared on p. 11. Ordinary triangular multiplication is spelled out in their Lemma 3.1 on p. 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The k=0 term is the constant coefficient, including at z=0. When n=0 it is the entire row polynomial, equal to one.",
+      "clause": "row-polynomial",
+      "conclusion": "The formula evaluates the p. 11 row generating polynomial at the complex point z, with the paper’s variable x renamed.",
+      "definitions": "Row evaluation multiplies each square coefficient, coerced to the complex field, by z raised to its column index k.",
+      "dependencies": "The evaluation uses the earlier square entries, their coercion to the complex numbers, and natural powers of z.",
+      "hypotheses": "The exclusive bound n+1 in Finset.range implements the inclusive upper bound n. The coefficient counts are natural numbers.",
+      "nonvacuity": "The diagonal coefficient G(n,n)=1 makes the row polynomial monic of degree n. The first nonconstant row is z+2.",
+      "quantifiers": "Every natural n supplies a row. At an arbitrary complex z the sum ranges over k from zero through n.",
+      "scope_and_credit": "Mao and Wang define the generating function of the n-th row on p. 11. Complex evaluation supports the stated root claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Row zero is constant one and has no roots. For every n the evaluation at z=0 is its positive constant coefficient.",
+      "clause": "root-implication",
+      "conclusion": "The j=0 term makes each constant coefficient positive, so zero is excluded. Thus the source’s nonpositive real-root condition is equivalent to the strict conclusion.",
+      "definitions": "The antecedent is evaluation of the squared row at z equal to zero. The coordinate tests specify the negative real axis.",
+      "dependencies": "The proposition uses the preceding row polynomial and Mathlib’s complex real and imaginary parts.",
+      "hypotheses": "After choosing n and z, the sole antecedent is squaredRow n z=0. There are no additional premises on the roots.",
+      "nonvacuity": "The row-one polynomial z+2 vanishes at −2, so the zero antecedent is genuinely realized. All higher rows remain quantified.",
+      "quantifiers": "Both quantifiers are universal, over every natural n and every complex z. The conclusion applies to each zero of each row.",
+      "scope_and_credit": "Mao and Wang propose the D-squared clause of Conjecture 4.1 on p. 11. The Eulerian square and the transformation question have distinct scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5a2b5d4b2dd35de46272e5146d0315f234ec2a59f82af8f3dbe23fbe915608a6",
+  "repository": "lean4human/L4H-20261210-071518-5511-DelannoyMatrixSquareNegativeRoots",
+  "reviewer_operation": "site-review-m4HG-gF2Wi_1XtiUrKMV79Ohzdt0__xXFVxqIPcFo3U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript represents every part of the Delannoy-square clause. On p. 10 Mao and Wang define the path-count triangle. On p. 11 they identify G as D squared, define its row polynomials, and conjecture their zeros are all real and nonpositive. Grouping paths by diagonal steps gives the Lean binomial count, and triangular support gives the exact bounds for ordinary matrix multiplication. All natural rows and all complex arguments are quantified. The constant coefficient is positive in every row by the j=0 contribution, so explicitly requiring strict negativity preserves the source claim. The rows in degrees zero and one agree with the source’s displayed initial rows.",
+  "source_digest": "d49ee4586c33c2d326a54ec7fbb4a187af5688edfa16e4f6c05111fed0bbfdce",
+  "target_id": "proposition"
+}
