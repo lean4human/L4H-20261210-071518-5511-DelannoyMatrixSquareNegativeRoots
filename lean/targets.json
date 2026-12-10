@@ -24,6 +24,30 @@
           "value": "原始 Delannoy 矩阵平方的每一行中，每个复根的虚部为零且实部严格为负。"
         }
       },
+      "review": {
+        "boundary_cases": "Above-diagonal entries vanish. Row zero is constant one, each leading coefficient is one, and each constant coefficient is at least one.",
+        "correspondence": {
+          "conclusion": "A zero imaginary part and a strictly negative real part characterize the asserted roots. The positive constant term makes this equivalent to the source’s nonpositive real-root condition.",
+          "correspondence": "The five clauses cover the path count, matrix entry, ordinary square, row evaluation, and universal root implication. Each has exact README and Lean excerpts.",
+          "definitions": "The lattice paths give the two-binomial sum grouped by diagonal steps. Triangular matrix multiplication gives the closed interval sum, and row evaluation sums coefficient times z to the column index.",
+          "hypotheses": "The row index is any natural number, and evaluation at the arbitrary complex argument must equal zero.",
+          "reviewer": "site-review-m4HG-gF2Wi_1XtiUrKMV79Ohzdt0__xXFVxqIPcFo3U",
+          "scope": "The target is the original Delannoy matrix-square clause in all natural rows. The article separately asks about the Eulerian square and preservation by the Delannoy basis transformation.",
+          "source_statement": "The fixed preprint defines the Delannoy triangle in Section 4 on p. 10 and states the matrix-square conjecture on p. 11. This target covers its D-square clause."
+        },
+        "dependencies": "The target uses Mathlib finite sums, natural binomial coefficients, and complex arithmetic. The source recurrence and the archived partial results give context for the conjecture.",
+        "domains": "Indices, path counts, and matrix coefficients use natural numbers. Evaluation and root quantification use complex numbers, whose components are real.",
+        "evidence": {
+          "audit_sha256": "e4c0c11cd0845fc0c6c0a10a14b57a1cf7be506bb98f260c10978a067ef31d8e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5a2b5d4b2dd35de46272e5146d0315f234ec2a59f82af8f3dbe23fbe915608a6"
+        },
+        "nonvacuity": "The first nonconstant row is z+2 and vanishes at −2. Every higher row still has its positive leading coefficient and is included in the target.",
+        "preparer": "site-publication-5e13f09abe56511cd0af207d1dafe638182a98f2",
+        "reviewer": "site-review-m4HG-gF2Wi_1XtiUrKMV79Ohzdt0__xXFVxqIPcFo3U",
+        "source_sha256": "d49ee4586c33c2d326a54ec7fbb4a187af5688edfa16e4f6c05111fed0bbfdce",
+        "target_digest": "e3eb06398f1bad57d2dc12d9cee9d7c1331c2958b33337a83e51bd93da094cc5"
+      },
       "source": {
         "authors": [
           "Jianxi Mao",
@@ -35,7 +59,7 @@
         "revision": "5e13f09abe56511cd0af207d1dafe638182a98f2",
         "sha256": "d49ee4586c33c2d326a54ec7fbb4a187af5688edfa16e4f6c05111fed0bbfdce"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e3eb06398f1bad57d2dc12d9cee9d7c1331c2958b33337a83e51bd93da094cc5"
     }
   }
