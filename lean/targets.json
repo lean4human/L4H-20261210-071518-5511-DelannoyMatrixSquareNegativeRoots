@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071518-5511-DelannoyMatrixSquareNegativeRoots",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $D(n,k)$ be the number of lattice paths from $(0,0)$ to $(n-k,k)$ using steps $(1,0)$, $(0,1)$, and $(1,1)$, with $D(n,k)=0$ for $k>n$. Define $G(n,k)=\\sum_{j=k}^n D(n,j)D(j,k)$ and $G_n(z)=\\sum_{k=0}^n G(n,k)z^k$. Prove that for every $n\\in\\mathbb{N}$ and $z\\in\\mathbb{C}$, $G_n(z)=0$ implies $\\operatorname{Im}z=0$ and $\\operatorname{Re}z<0$.",
+          "title": "Negative roots of the original Delannoy matrix square",
+          "value": "For every row of the original Delannoy matrix square, every complex zero has zero imaginary part and strictly negative real part."
+        },
+        "zh": {
+          "statement": "设 $D(n,k)$ 表示使用步长 $(1,0)$、$(0,1)$ 和 $(1,1)$ 从 $(0,0)$ 到 $(n-k,k)$ 的格路数，并约定 $k>n$ 时 $D(n,k)=0$。定义 $G(n,k)=\\sum_{j=k}^n D(n,j)D(j,k)$ 以及 $G_n(z)=\\sum_{k=0}^n G(n,k)z^k$。证明对每个 $n\\in\\mathbb{N}$ 和 $z\\in\\mathbb{C}$，若 $G_n(z)=0$，则 $\\operatorname{Im}z=0$ 且 $\\operatorname{Re}z<0$。",
+          "title": "原始 Delannoy 矩阵平方的负根猜想",
+          "value": "原始 Delannoy 矩阵平方的每一行中，每个复根的虚部为零且实部严格为负。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jianxi Mao",
+          "Lijie Wang"
+        ],
+        "locator": "Section 4, Conjecture 4.1, p. 10, D² clause.",
+        "path": "README.md",
+        "prior_credit": "The fixed TrureTuring declarations source_correspondence and upper_circle_roots establish prerequisites and a partial root count only. No complete formal proof or disproof of this target is registered.",
+        "revision": "c247ee2cd4b2069f47b0d9917ac15cfaacfc540b",
+        "sha256": "2543d6fcbe87320ecf6573f7be247e93082ac59ccad174e54eb2342b409b3f40"
+      },
+      "state": "preparing",
+      "target_digest": "e3eb06398f1bad57d2dc12d9cee9d7c1331c2958b33337a83e51bd93da094cc5"
+    }
+  }
 }
